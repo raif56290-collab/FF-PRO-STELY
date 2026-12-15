@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOLU WORLD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;900&family=Noto+Sans+Symbols+2&family=Noto+Sans+Symbols:wght@400;700&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080b18;
+  --panel:#141a30;
+  --purple:#9b5cff;
+  --blue:#24c8ff;
+  --pink:#ff4ec8;
+  --white:#f7f5ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--white);
+  background:
+  radial-gradient(ellipse at 15% 5%,#32145a 0%,transparent 35%),
+  radial-gradient(ellipse at 90% 30%,#092e52 0%,transparent 35%),
+  var(--bg);
+  min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* LOGIN */
+#loginPage{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-card{
+  width:100%;
+  max-width:410px;
+  background:#11182c;
+  border:1px solid var(--purple);
+  border-radius:24px;
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:0 0 25px #853cff66,inset 0 0 20px #853cff18;
+  animation:appear .7s ease;
+}
+.logo{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:white;
+  text-shadow:0 0 8px var(--purple),0 0 22px var(--blue);
+  animation:glow 2.5s infinite alternate;
+}
+.login-card p{color:#b9bfd5}
+.field{
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  border:1px solid #7253b8;
+  border-radius:12px;
+  background:#090e20;
+  color:white;
+  outline:none;
+}
+.primary{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(100deg,#763cff,#d13bcb,#168edb);
+  box-shadow:0 0 18px #974bff77;
+}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+#loginMessage{
+  font-size:13px;
+  color:#ffd2a0;
+  overflow-wrap:anywhere;
+}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 16px;
+  background:#090d1bea;
+  border-bottom:1px solid #6044a5;
+  backdrop-filter:blur(15px);
+}
+.brand{
+  font-size:21px;
+  font-weight:900;
+  text-shadow:0 0 10px var(--purple),0 0 18px var(--blue);
+}
+.header-actions{display:flex;gap:9px}
+.small-btn{
+  border:1px solid #7253b8;
+  border-radius:10px;
+  padding:9px 11px;
+  background:#171d35;
+  color:white;
+}
+
+/* HOME */
+main{
+  max-width:850px;
+  margin:auto;
+  padding:18px 14px 105px;
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #a35cff;
+  border-radius:22px;
+  padding:26px 20px;
+  background:linear-gradient(130deg,#241044,#17244b,#102b42);
+  box-shadow:0 0 24px #8c45ff55;
+  animation:appear .7s ease;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:180px;height:180px;
+  right:-65px;top:-75px;
+  border-radius:50%;
+  background:#9b5cff55;
+  filter:blur(30px);
+  animation:float 4s infinite alternate;
+}
+.hero h1{
+  position:relative;
+  font-size:27px;
+  margin:0 0 9px;
+  text-shadow:0 0 12px #b47aff;
+}
+.hero p{position:relative;color:#d0c6ed}
+.section-title{
+  margin:28px 2px 13px;
+  font-size:21px;
+  text-shadow:0 0 10px #a15cff;
+}
+.section-subtitle{
+  color:#aeb5d0;
+  font-size:12px;
+  margin:-5px 2px 14px;
+}
+.tabs{
+  display:flex;
+  gap:8px;
+  margin:18px 0;
+}
+.tab{
+  flex:1;
+  min-width:0;
+  padding:12px 5px;
+  color:white;
+  border:1px solid #6547a0;
+  border-radius:12px;
+  background:#151b30;
+  font-size:12px;
+  font-weight:bold;
+}
+.tab.active{
+  background:linear-gradient(100deg,#713aff,#b33fd5);
+  box-shadow:0 0 16px #9d55ff88;
+}
+.content-card{
+  background:linear-gradient(145deg,#171d35,#101629);
+  border:1px solid #55418d;
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0;
+  box-shadow:0 0 13px #673aff25;
+  animation:cardIn .5s ease both;
+  transition:.25s;
+}
+.content-card:hover{
+  border-color:#b06cff;
+  box-shadow:0 0 22px #914dff66;
+  transform:translateY(-3px);
+}
+
+/* BIO TEXT */
+.item-text,.notif-msg{
+  font-family:"Noto Sans","Noto Sans Symbols 2",
+  "Noto Sans Symbols","Noto Sans Math",
+  "Segoe UI Symbol","Apple Symbols","DejaVu Sans",Arial,sans-serif;
+  line-height:1.1;
+  white-space:pre;
+  overflow-wrap:normal;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:4px 0;
+  letter-spacing:0;
+  font-kerning:none;
+  font-variant-ligatures:none;
+}
+.item-text::-webkit-scrollbar,
+.notif-msg::-webkit-scrollbar{display:none}
+
+.item-text{
+  font-size:17px;
+  margin-bottom:15px;
+  min-height:24px;
+}
+.bio-line{
+  display:block;
+  white-space:pre;
+  line-height:1.15;
+  min-height:1.15em;
+  width:max-content;
+  min-width:100%;
+  opacity:0;
+  animation:lineIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay:calc(var(--i,0) * 70ms);
+}
+.bio-line.center-line{text-align:center}
+.bio-line.art-line{
+  line-height:.92;
+  min-height:.92em;
+  letter-spacing:-.06em;
+  font-kerning:none;
+  font-variant-ligatures:none;
+}
+
+/* ALL COLORED PARTS GLOW */
+.bio-colored{
+  display:inline-block;
+  font-weight:900;
+  -webkit-text-stroke:.15px currentColor;
+  animation:neonPulse 1.5s ease-in-out infinite alternate;
+  animation-delay:calc(var(--i,0) * .16s);
+}
+.bio-bold{
+  display:inline-block;
+  font-weight:900;
+}
+.bio-italic{font-style:italic}
+.bio-underline{text-decoration:underline}
+
+.card-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.card-label{color:#9fa8c9;font-size:11px}
+.copy-btn{
+  border:0;
+  border-radius:9px;
+  padding:10px 19px;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(100deg,#713aff,#168edb);
+  box-shadow:0 0 12px #754bff55;
+  transition:.2s;
+}
+.copy-btn:active{transform:scale(.93)}
+.empty{
+  padding:22px;
+  text-align:center;
+  color:#aeb5d0;
+  border:1px dashed #66508e;
+  border-radius:14px;
+}
+.ad-slot{
+  min-height:90px;
+  margin:22px 0;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:1px dashed #8b65bd;
+  border-radius:15px;
+  background:#15152a;
+  color:#c7b3f0;
+  text-align:center;
+  font-size:12px;
+}
+.notification{
+  background:#171d35;
+  border:1px solid #55418d;
+  padding:13px;
+  margin:9px 0;
+  border-radius:12px;
+}
+.notification small{color:#9da7c8}
+.notif-msg{
+  margin:8px 0;
+  font-size:15px;
+  color:#e9e4ff;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  z-index:6;
+  display:flex;
+  justify-content:space-around;
+  padding:11px 2px;
+  background:#0b1021f5;
+  border-top:1px solid #6546a1;
+  backdrop-filter:blur(14px);
+}
+.nav-btn{
+  flex:1;
+  color:#b9b4d2;
+  border:0;
+  background:transparent;
+  font-size:11px;
+  line-height:1.6;
+  padding:2px 0;
+}
+.nav-btn.active{
+  color:#d5a5ff;
+  text-shadow:0 0 10px #a45cff;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:85px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:20;
+  background:linear-gradient(100deg,#8b48e9,#168edb);
+  padding:12px 20px;
+  border-radius:30px;
+  box-shadow:0 0 20px #a45cff;
+  animation:appear .25s ease;
+  max-width:90%;
+  text-align:center;
+}
+
+/* ANIMATIONS */
+@keyframes glow{
+  from{text-shadow:0 0 5px #a45cff}
+  to{text-shadow:0 0 12px #a45cff,0 0 25px #25c8ff}
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{
+  from{transform:translate(0,0)}
+  to{transform:translate(-30px,25px)}
+}
+@keyframes neonPulse{
+  from{
+    text-shadow:0 0 2px currentColor,0 0 6px currentColor;
+    opacity:.88;
+    filter:brightness(1);
+  }
+  to{
+    text-shadow:
+      0 0 4px currentColor,
+      0 0 11px currentColor,
+      0 0 22px currentColor,
+      0 0 34px currentColor;
+    opacity:1;
+    filter:brightness(1.5);
+  }
+}
+@keyframes lineIn{
+  from{opacity:0;transform:translateY(8px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(max-width:480px){
+  .hero h1{font-size:23px}
+  .brand{font-size:18px}
+  .tab{font-size:11px}
+  .item-text{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+  .bio-line{opacity:1!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginPage">
+  <div class="login-card">
+    <div class="logo">GOLU WORLD</div>
+    <p>YOUR GAMING STYLE HUB</p>
+    <h2>Login / Create Account</h2>
+
+    <input id="emailAddress" class="field"
+      type="email" placeholder="Enter Your Email"
+      autocomplete="email">
+
+    <input id="password" class="field"
+      type="password" placeholder="Enter Password"
+      autocomplete="current-password">
+
+    <button id="loginBtn" class="primary">LOGIN</button>
+    <button id="createBtn" class="primary"
+      style="margin-top:12px">CREATE NEW ACCOUNT</button>
+
+    <p id="loginMessage"></p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="appPage" class="hidden">
+<header>
+  <div class="brand">✦ GOLU WORLD</div>
+  <div class="header-actions">
+    <button class="small-btn" onclick="showSection('notifications')">
+      🔔 <span id="notificationCount">0</span>
+    </button>
+    <button class="small-btn" id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<main>
+<section id="homeSection">
+  <div class="hero">
+    <h1>WELCOME TO GOLU WORLD</h1>
+    <p>Your Gaming Style. Your Identity.</p>
+    <p>✦ CREATE • COPY • CUSTOMIZE ✦</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="bioTab"
+      onclick="showSection('bio')">✦ BIO</button>
+    <button class="tab" id="nameTab"
+      onclick="showSection('name')">♛ NAMES</button>
+    <button class="tab" id="instagramTab"
+      onclick="showSection('instagram')">◎ INSTA</button>
+  </div>
+
+  <div id="bioSection">
+    <h2 class="section-title">FF Pro Bio Style</h2>
+    <p class="section-subtitle">
+      ✦ Bio Styles for Free Fire Game Use
+    </p>
+    <div id="bioList">
+      <div class="empty">Loading Bio Styles...</div>
+    </div>
+  </div>
+
+  <!-- UPDATED FF NAME GENERATOR -->
+  <div id="nameSection" class="hidden">
+    <h2 class="section-title">FF Pro Name Style</h2>
+    <p class="section-subtitle">
+      ♛ Stylish Names for Free Fire Game Use
+    </p>
+
+    <div class="content-card">
+      <input
+        id="ffUserName"
+        class="field"
+        type="text"
+        maxlength="30"
+        placeholder="Enter Your Name (Example: Golu Gamer)"
+      >
+    </div>
+
+    <div id="nameList">
+      <div class="empty">Enter Your Name to Generate Designs</div>
+    </div>
+  </div>
+
+  <!-- UPDATED INSTAGRAM GENERATOR -->
+  <div id="instagramSection" class="hidden">
+    <h2 class="section-title">Instagram Text Style</h2>
+    <p class="section-subtitle">
+      ◎ Stylish Text for Instagram Bio, Caption & Profile
+    </p>
+
+    <div class="content-card">
+      <input
+        id="instaUserName"
+        class="field"
+        type="text"
+        maxlength="30"
+        placeholder="Enter Your Name (Example: Golu Kumar)"
+      >
+    </div>
+
+    <div id="instagramList">
+      <div class="empty">Enter Your Name to Generate Designs</div>
+    </div>
+  </div>
+
+  <div class="ad-slot" id="bannerAd">
+    <strong>ADVERTISEMENT</strong>
+    <span>Banner Ad Space</span>
+  </div>
+</section>
+
+<section id="notificationsSection" class="hidden">
+  <h2 class="section-title">🔔 Notifications</h2>
+  <div id="notificationList">
+    <div class="empty">Loading notifications...</div>
+  </div>
+</section>
+
+<section id="profileSection" class="hidden">
+  <h2 class="section-title">My Profile</h2>
+  <div class="content-card">
+    <p>Login Account</p>
+    <strong id="userEmail">Loading...</strong>
+    <p style="color:#aeb5d0;font-size:12px">
+      Welcome to GOLU WORLD!
+    </p>
+    <button class="copy-btn" id="profileLogoutBtn">Logout</button>
+  </div>
+</section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-section="home"
+    onclick="showSection('home')">⌂<br>Home</button>
+  <button class="nav-btn" data-section="bio"
+    onclick="showSection('bio')">✦<br>Bio</button>
+  <button class="nav-btn" data-section="name"
+    onclick="showSection('name')">♛<br>Names</button>
+  <button class="nav-btn" data-section="instagram"
+    onclick="showSection('instagram')">◎<br>Insta</button>
+  <button class="nav-btn" data-section="notifications"
+    onclick="showSection('notifications')">♧<br>Alerts</button>
+  <button class="nav-btn" data-section="profile"
+    onclick="showSection('profile')">◉<br>Profile</button>
+</nav>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ createUserWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+ getDatabase,
+ ref,
+ onValue,
+ get,
+ update,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyChjsJrolk0LawLZzpxAP94fRV4B5Zgtys",
+  authDomain: "redeem-s-earn-apps.firebaseapp.com",
+  databaseURL: "https://redeem-s-earn-apps-default-rtdb.firebaseio.com",
+  projectId: "redeem-s-earn-apps",
+  storageBucket: "redeem-s-earn-apps.firebasestorage.app",
+  messagingSenderId: "72131385908",
+  appId: "1:72131385908:web:ac79262b645fcdc6ca8861"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+let unsubscribeListeners = [];
+
+/* NAME GENERATOR DATA */
+let nameTemplates = {};
+let instagramTemplates = {};
+
+/* LOGIN */
+function getLoginDetails(){
+ const email = $("emailAddress").value.trim().toLowerCase();
+ const password = $("password").value;
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  throw new Error("सही Email Address डालें।");
+ }
+ if(password.length < 6){
+  throw new Error("Password कम से कम 6 अक्षर का होना चाहिए।");
+ }
+ return {email,password};
+}
+
+function showLoginError(error){
+ console.error(error.code,error.message);
+ const messages = {
+  "auth/invalid-credential":"Email या Password गलत है।",
+  "auth/user-not-found":"अकाउंट नहीं मिला। नया अकाउंट बनाएँ।",
+  "auth/email-already-in-use":"यह Email पहले से रजिस्टर है। Login करें।",
+  "auth/weak-password":"Password कमजोर है। कम से कम 6 अक्षर रखें।",
+  "auth/invalid-email":"सही Email Address डालें।",
+  "auth/too-many-requests":"बहुत कोशिशें हुई हैं। थोड़ी देर बाद प्रयास करें।",
+  "auth/network-request-failed":"Internet Connection चेक करें।"
+ };
+ $("loginMessage").textContent =
+  messages[error.code] || error.message || "Login में समस्या हुई।";
+}
+
+$("loginBtn").addEventListener("click",async()=>{
+ const btn = $("loginBtn");
+ try{
+  const {email,password}=getLoginDetails();
+  btn.disabled=true;
+  btn.textContent="LOGGING IN...";
+  $("loginMessage").textContent="";
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  showLoginError(error);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="LOGIN";
+ }
+});
+
+$("createBtn").addEventListener("click",async()=>{
+ const btn = $("createBtn");
+ try{
+  const {email,password}=getLoginDetails();
+  btn.disabled=true;
+  btn.textContent="CREATING...";
+  $("loginMessage").textContent="";
+  await createUserWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  showLoginError(error);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="CREATE NEW ACCOUNT";
+ }
+});
+
+/* USER DATABASE */
+async function saveUserData(user){
+ const userRef=ref(db,"users/"+user.uid);
+ const snapshot=await get(userRef);
+ const oldData=snapshot.val()||{};
+
+ await update(userRef,{
+  uid:user.uid,
+  email:user.email||"",
+  createdAt:oldData.createdAt||Date.now(),
+  lastLoginAt:serverTimestamp()
+ });
+}
+
+/* AUTH STATE */
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  $("loginPage").classList.add("hidden");
+  $("appPage").classList.remove("hidden");
+  $("userEmail").textContent=user.email||"";
+  try{
+   await saveUserData(user);
+   startRealtimeListeners();
+  }catch(error){
+   console.error("Database Error:",error);
+   showToast("Profile save नहीं हुआ।");
+  }
+ }else{
+  stopRealtimeListeners();
+  $("appPage").classList.add("hidden");
+  $("loginPage").classList.remove("hidden");
+ }
+});
+
+/* LOGOUT */
+async function logout(){
+ try{
+  await signOut(auth);
+ }catch(error){
+  showToast("Logout Error: "+error.message);
+ }
+}
+$("logoutBtn").addEventListener("click",logout);
+$("profileLogoutBtn").addEventListener("click",logout);
+
+/* REALTIME CONTENT */
+function startRealtimeListeners(){
+ stopRealtimeListeners();
+
+ listenToList(
+  "content/bios",
+  "bioList",
+  "अभी कोई Bio Style उपलब्ध नहीं है।"
+ );
+
+ // FF Name Generator Listener
+ listenToNameGenerator();
+
+ // Notifications Listener
+ listenToNotifications();
+}
+
+function stopRealtimeListeners(){
+ unsubscribeListeners.forEach(fn=>fn());
+ unsubscribeListeners=[];
+}
+
+function listenToList(path,elementId,emptyMessage){
+ const unsubscribe=onValue(ref(db,path),snapshot=>{
+  renderCards(elementId,snapshot.val(),emptyMessage);
+ },error=>{
+  console.error("Firebase list error:",path,error);
+  $(elementId).textContent=
+   "डेटा लोड नहीं हुआ। Firebase Rules चेक करें।";
+ });
+ unsubscribeListeners.push(unsubscribe);
+}
+
+/* REALTIME NAME TEMPLATE LISTENERS */
+function listenToNameGenerator(){
+
+ // FF Name Templates
+ const unsubscribeNames=onValue(
+  ref(db,"content/names"),
+  snapshot=>{
+   nameTemplates=snapshot.val()||{};
+   renderNameGenerator("FF");
+  },
+  error=>{
+   console.error("FF Name Firebase Error:",error);
+   $("nameList").textContent="FF Name Data Load Error";
+  }
+ );
+
+ unsubscribeListeners.push(unsubscribeNames);
+
+ // Instagram Templates
+ const unsubscribeInstagram=onValue(
+  ref(db,"content/instagram"),
+  snapshot=>{
+   instagramTemplates=snapshot.val()||{};
+   renderNameGenerator("INSTAGRAM");
+  },
+  error=>{
+   console.error("Instagram Firebase Error:",error);
+   $("instagramList").textContent="Instagram Data Load Error";
+  }
+ );
+
+ unsubscribeListeners.push(unsubscribeInstagram);
+}
+
+/* DYNAMIC NAME GENERATOR */
+function renderNameGenerator(type){
+
+ const isFF=type==="FF";
+
+ const input=$(isFF?"ffUserName":"instaUserName");
+ const container=$(isFF?"nameList":"instagramList");
+
+ if(!input||!container)return;
+
+ const userName=input.value.trim();
+
+ container.replaceChildren();
+
+ if(!userName){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="Enter Your Name to Generate Designs";
+  container.appendChild(empty);
+  return;
+ }
+
+ const templates=isFF?nameTemplates:instagramTemplates;
+
+ const entries=Object.entries(templates||{}).sort((a,b)=>{
+  return (b[1]?.createdAt||0)-(a[1]?.createdAt||0);
+ });
+
+ let total=0;
+
+ entries.forEach(([id,item])=>{
+
+  if(!item||typeof item.text!=="string")return;
+
+  // Only templates containing {NAME}
+  if(!/\{NAME\}/i.test(item.text))return;
+
+  // Replace every {NAME} with entered name
+  const generatedText=item.text.replace(/\{NAME\}/gi,userName);
+
+  const card=document.createElement("article");
+  card.className="content-card";
+
+  const text=document.createElement("div");
+  text.className="item-text";
+
+  renderStyledText(text,generatedText);
+
+  const bottom=document.createElement("div");
+  bottom.className="card-bottom";
+
+  const label=document.createElement("span");
+  label.className="card-label";
+  label.textContent=item.title||(isFF?"FF NAME DESIGN":"INSTAGRAM DESIGN");
+
+  const copy=document.createElement("button");
+  copy.className="copy-btn";
+  copy.textContent="COPY";
+
+  copy.addEventListener("click",()=>{
+   copyText(generatedText);
+  });
+
+  bottom.append(label,copy);
+  card.append(text,bottom);
+
+  container.appendChild(card);
+  total++;
+ });
+
+ if(total===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent=
+   "No Templates Available. Admin Panel में {NAME} वाला Template जोड़ें।";
+  container.appendChild(empty);
+ }
+}
+
+/* NAME INPUT EVENTS */
+$("ffUserName").addEventListener("input",()=>{
+ renderNameGenerator("FF");
+});
+
+$("instaUserName").addEventListener("input",()=>{
+ renderNameGenerator("INSTAGRAM");
+});
+
+/* STYLED TEXT DISPLAY
+   Color and formatting continue across all lines.
+   Original raw text remains unchanged for copying.
+*/
+function renderStyledText(element,rawText){
+ element.replaceChildren();
+
+ const lines=String(rawText).split(/\r?\n/);
+
+ let currentColor=null;
+ let bold=false;
+ let italic=false;
+ let underline=false;
+ let centered=false;
+
+ lines.forEach((line,lineIndex)=>{
+  const lineElement=document.createElement("span");
+  lineElement.className="bio-line";
+  lineElement.style.setProperty("--i",lineIndex);
+
+  const visibleText=line.replace(/\[[^\]]{1,12}\]/g,"");
+
+  if(visibleText.trim()&&!/[\p{L}\p{N}]/u.test(visibleText)){
+   lineElement.classList.add("art-line");
+  }
+
+  const tagRegex=/\[([^\]]{1,12})\]/g;
+  let lastIndex=0;
+  let match;
+
+  while((match=tagRegex.exec(line))!==null){
+
+   if(match.index>lastIndex){
+    appendStyledPart(
+     lineElement,
+     line.slice(lastIndex,match.index),
+     currentColor,bold,italic,underline
+    );
+   }
+
+   const tag=match[1].trim();
+
+   if(/^[0-9a-fA-F]{6}$/.test(tag)){
+    currentColor="#"+tag;
+   }
+   else if(/^[0-9a-fA-F]{3}$/.test(tag)){
+    currentColor="#"+
+     tag.split("").map(c=>c+c).join("");
+   }
+   else{
+    switch(tag.toUpperCase()){
+     case "B":
+      bold=true;
+      break;
+     case "C":
+      centered=true;
+      break;
+     case "I":
+      italic=true;
+      break;
+     case "U":
+      underline=true;
+      break;
+     case "/B":
+      bold=false;
+      break;
+     case "/I":
+      italic=false;
+      break;
+     case "/U":
+      underline=false;
+      break;
+     default:
+      appendStyledPart(
+       lineElement,
+       match[0],
+       currentColor,bold,italic,underline
+      );
+    }
+   }
+
+   lastIndex=tagRegex.lastIndex;
+  }
+
+  if(lastIndex<line.length){
+   appendStyledPart(
+    lineElement,
+    line.slice(lastIndex),
+    currentColor,bold,italic,underline
+   );
+  }
+
+  if(centered){
+   lineElement.classList.add("center-line");
+  }
+
+  element.appendChild(lineElement);
+ });
+}
+
+function appendStyledPart(parent,value,color,bold,italic,underline){
+ if(!value)return;
+
+ const span=document.createElement("span");
+ span.textContent=value;
+
+ if(color){
+  span.style.color=color;
+  span.classList.add("bio-colored");
+ }
+ if(bold)span.classList.add("bio-bold");
+ if(italic)span.classList.add("bio-italic");
+ if(underline)span.classList.add("bio-underline");
+
+ parent.appendChild(span);
+}
+
+/* RENDER BIO CARDS */
+function renderCards(elementId,data,emptyMessage){
+ const container=$(elementId);
+ container.replaceChildren();
+
+ if(!data||Object.keys(data).length===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent=emptyMessage;
+  container.appendChild(empty);
+  return;
+ }
+
+ Object.entries(data).forEach(([id,item])=>{
+  if(!item||typeof item.text!=="string")return;
+
+  const card=document.createElement("article");
+  card.className="content-card";
+
+  const text=document.createElement("div");
+  text.className="item-text";
+
+  renderStyledText(text,item.text);
+
+  const bottom=document.createElement("div");
+  bottom.className="card-bottom";
+
+  const label=document.createElement("span");
+  label.className="card-label";
+  label.textContent=item.title||"GOLU WORLD STYLE";
+
+  const copy=document.createElement("button");
+  copy.className="copy-btn";
+  copy.textContent="COPY";
+
+  copy.addEventListener("click",()=>copyText(item.text));
+
+  bottom.append(label,copy);
+  card.append(text,bottom);
+  container.appendChild(card);
+ });
+}
+
+/* NOTIFICATIONS */
+function listenToNotifications(){
+ const unsubscribe=onValue(ref(db,"notifications"),snapshot=>{
+  const container=$("notificationList");
+  container.replaceChildren();
+
+  const data=snapshot.val();
+  const entries=data?Object.entries(data).reverse():[];
+
+  $("notificationCount").textContent=entries.length;
+
+  if(!entries.length){
+   const empty=document.createElement("div");
+   empty.className="empty";
+   empty.textContent="अभी कोई Notification नहीं है।";
+   container.appendChild(empty);
+   return;
+  }
+
+  entries.forEach(([id,item])=>{
+   if(!item||typeof item.message!=="string")return;
+
+   const card=document.createElement("div");
+   card.className="notification";
+
+   const title=document.createElement("strong");
+   title.textContent=item.title||"GOLU WORLD UPDATE";
+
+   const message=document.createElement("div");
+   message.className="notif-msg";
+   renderStyledText(message,item.message);
+
+   const date=document.createElement("small");
+   date.textContent=item.createdAt?
+    new Date(item.createdAt).toLocaleString():"";
+
+   card.append(title,message,date);
+   container.appendChild(card);
+  });
+ });
+ unsubscribeListeners.push(unsubscribe);
+}
+
+/* COPY ORIGINAL / GENERATED TEXT */
+async function copyText(text){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=text;
+   area.style.position="fixed";
+   area.style.left="-9999px";
+   area.style.top="0";
+   document.body.appendChild(area);
+   area.focus();
+   area.select();
+
+   const copied=document.execCommand("copy");
+   area.remove();
+
+   if(!copied)throw new Error("Copy failed");
+  }
+  showToast("✓ Original Text Copied!");
+ }catch(error){
+  console.error(error);
+  showToast("Copy नहीं हो सका।");
+ }
+}
+
+/* TOAST */
+function showToast(message){
+ const toast=$("toast");
+ toast.textContent=message;
+ toast.classList.remove("hidden");
+
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>{
+  toast.classList.add("hidden");
+ },1800);
+}
+
+/* NAVIGATION */
+window.showSection=function(section){
+ [
+  "homeSection",
+  "notificationsSection",
+  "profileSection"
+ ].forEach(id=>$(id).classList.add("hidden"));
+
+ [
+  "bioSection",
+  "nameSection",
+  "instagramSection"
+ ].forEach(id=>$(id).classList.add("hidden"));
+
+ document.querySelectorAll(".nav-btn")
+ .forEach(btn=>btn.classList.remove("active"));
+
+ ["bioTab","nameTab","instagramTab"]
+ .forEach(id=>$(id).classList.remove("active"));
+
+ if(section==="home"||section==="bio"){
+  $("homeSection").classList.remove("hidden");
+  $("bioSection").classList.remove("hidden");
+  $("bioTab").classList.add("active");
+  setActiveNav(section==="home"?"home":"bio");
+ }else if(section==="name"){
+  $("homeSection").classList.remove("hidden");
+  $("nameSection").classList.remove("hidden");
+  $("nameTab").classList.add("active");
+  setActiveNav("name");
+ }else if(section==="instagram"){
+  $("homeSection").classList.remove("hidden");
+  $("instagramSection").classList.remove("hidden");
+  $("instagramTab").classList.add("active");
+  setActiveNav("instagram");
+ }else if(section==="notifications"){
+  $("notificationsSection").classList.remove("hidden");
+  setActiveNav("notifications");
+ }else if(section==="profile"){
+  $("profileSection").classList.remove("hidden");
+  setActiveNav("profile");
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+function setActiveNav(section){
+ const button=document.querySelector(
+  '.nav-btn[data-section="'+section+'"]'
+ );
+ if(button)button.classList.add("active");
+}
+</script>
+</body>
+</html>
